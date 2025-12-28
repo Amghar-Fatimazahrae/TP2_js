@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Barre de progression</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .progress-container {
+            width: 300px;
+            height: 25px;
+            border: 1px solid #000;
+            margin: 20px auto;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background-color: #3498db;
+            transition: width 0.1s;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Barre de progression</h2>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progress"></div>
+    </div>
+
+    <button onclick="startProgress()">Démarrer</button>
+
+    <script>
+        function startProgress() {
+            let bar = document.getElementById("progress");
+            let width = 0;
+
+            let interval = setInterval(function () {
+                if (width >= 100) {
+                    clearInterval(interval);
+                } else {
+                    width++;
+                    bar.style.width = width + "%";
+                }
+            }, 30);
+        }
+    </script>
+
+</body>
+</html>

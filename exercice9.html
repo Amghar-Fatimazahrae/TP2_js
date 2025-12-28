@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+        }
+
+        input {
+            padding: 5px;
+            width: 200px;
+        }
+
+        button {
+            padding: 5px 10px;
+            margin-left: 5px;
+        }
+
+        ul {
+            margin-top: 15px;
+            padding: 0;
+        }
+
+        li {
+            list-style: none;
+            margin-bottom: 8px;
+        }
+
+        .done {
+            text-decoration: line-through;
+            color: gray;
+        }
+    </style>
+
+</head>
+<body>
+    <h3>To-Do List</h3>
+    <input type="text" id="taskInput" placeholder="Nouvelle tâche">
+    <button onclick="addTask()">Ajouter</button>
+    <ul id="taskList"></ul>
+
+    <script>
+        function addTask() {
+        let input = document.getElementById("taskInput");
+        if (input.value === "") return alert("Entrez une tâche !");
+        
+        let li = document.createElement("li");
+        li.textContent = input.value;
+
+        let doneBtn = document.createElement("button");
+        doneBtn.textContent = "Fait";
+        doneBtn.onclick = () => 
+        li.style.textDecoration = li.style.textDecoration === "line-through" ? "none" : "line-through";
+
+        let deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "Supprimer";
+        deleteBtn.onclick = () => li.remove();
+
+        li.appendChild(doneBtn);
+        li.appendChild(deleteBtn);
+
+        document.getElementById("taskList").appendChild(li);
+        input.value = "";
+        }
+    </script>
+</body>
+</html>

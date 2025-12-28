@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Thème Clair / Sombre</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .light {
+            background-color: #ffffff;
+            color: #000000;
+        }
+        .dark {
+            background-color: #1e1e1e;
+            color: #ffffff;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Thème Clair / Sombre</h2>
+    <p>Cliquez sur le bouton pour changer le thème.</p>
+
+    <button onclick="toggleTheme()">Changer le thème</button>
+
+    <script>
+        let theme = localStorage.getItem("theme");
+
+        if (theme) {
+            document.body.className = theme;
+        } else {
+            document.body.className = "light";
+        }
+
+        function toggleTheme() {
+            if (document.body.classList.contains("light")) {
+                document.body.className = "dark";
+                localStorage.setItem("theme", "dark");
+            } else {
+                document.body.className = "light";
+                localStorage.setItem("theme", "light");
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 50px;
+        }
+
+        .menu {
+            width: 200px;
+            border: 1px solid #333;
+            border-radius: 5px;
+        }
+
+        .menu-title {
+            background-color: #af4c99;
+            color: white;
+            padding: 10px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .menu-content {
+            max-height: 0;
+            overflow: hidden;
+            background-color: #f1f1f1;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .menu-content a {
+            display: block;
+            padding: 10px;
+            text-decoration: none;
+            color: #333;
+        }
+
+        .menu-content a:hover {
+            background-color: #ddd;
+        }
+
+        .menu.open .menu-content {
+            max-height: 500px;
+        }
+    </style>
+</head>
+<body>
+    <div class="menu" id="menu1">
+        <div class="menu-title">Menu</div>
+        <div class="menu-content">
+            <a href="#">Accueil</a>
+            <a href="#">Services</a>
+            <a href="#">À propos</a>
+            <a href="#">Contact</a>
+        </div>
+    </div>
+    <script>
+        const menu = document.getElementById('menu1');
+        const title = menu.querySelector('.menu-title');
+
+        title.addEventListener('click', () => {
+            menu.classList.toggle('open'); 
+        });
+    </script>
+</body>
+</html>

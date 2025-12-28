@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #color {
+            width: 100px;
+            height: 100px;
+            background-color: rgb(14, 97, 49);
+            border-radius:20px ;
+        }
+        .buttons button {
+            margin-top:10px ;
+            border-radius: 20px;
+            border: 1px solid black;
+            height: 50px;
+            width: 100px;   
+        }
+        .buttons button:hover{
+            cursor: pointer;
+            background-color:lightgreen
+
+        }
+    </style>
+</head>
+<body>
+    <div id="color">
+        
+    </div>
+    <div class="buttons ">
+    <button type="button" onclick="change_color()">change_color</button>
+    <script >
+        function change_color(){
+            const div = document.getElementById("color");
+            if (div.style.backgroundColor === "blue" ){
+                div.style.backgroundColor = "rgb(14, 97, 49)";
+            } else {
+                div.style.backgroundColor = "blue";
+            }
+        }
+    </script>
+</body>
+</html>

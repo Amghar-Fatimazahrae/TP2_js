@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style> 
+        #text {
+            width: 200px;
+            padding: 10px;
+            background: transparent;
+            color: rgb(7, 7, 7);
+            border: 2px solid black;
+            border-radius: 25px;
+            background-color: rgba( 0 ,0, 0,0.5);
+            text-align: center;   
+        }
+        .buttons button {
+            padding: 10px;
+            margin-top:10px ;
+            border-radius: 20px;
+            border: 2px solid black;
+            height: 50px;
+            width: 100px;   
+        }
+        .buttons button:hover{
+            cursor: pointer;
+            background-color:rgb(165, 188, 165)
+
+        }
+    </style>
+</head>
+<body>
+
+    <p id="text">
+        bonjour tout le monde !
+    </p>
+    
+    <div class="buttons">
+        <button type="button" onclick="Masquer()">Masquer</button>
+    </div>
+
+    <script>
+        function Masquer(){
+            const div = document.getElementById("text");
+            let button = document.querySelector("button");
+            if(text.style.display == "none"){
+                text.style.display = "block";
+                button.textContent = "Masquer";
+
+            }else{
+                text.style.display = "none";
+                button.textContent = "Afficher"
+
+            }
+         }''
+    </script>
+</body>
+</html>

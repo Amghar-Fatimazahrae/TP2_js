@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        #login {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 250px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #af4caa;
+            color: white;
+            margin-left: 10px ;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #c774cf;
+        } 
+    </style>
+</head>
+<body>
+    <form id="login">
+        <input type="text" id="nom" placeholder="name"><br/>
+        <input type="text" id="email" placeholder="email">
+    </form>
+    <div class="buttons">
+        <button type="submit" id="" onclick="Soumettre()">Soumettre</button>
+    </div>
+    <script>
+        function Soumettre(){
+            let nom = document.getElementById("nom").value;
+            let email = document.getElementById("email").value;
+            if(nom === "" || email === ""){
+                alert("veuiller remplir tous les champs !");
+            }else{
+                alert("formulaire envoyer par succes ");
+            }
+    }
+    </script> 
+</body>
+
+</html>

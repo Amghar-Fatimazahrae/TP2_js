@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .ex {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 300px;
+
+        }
+        #image1{
+            width: 200px;
+            height: 200px;
+            border-radius: 30px;
+            padding: 10px;
+
+        }
+        #button{
+            width: 100px;
+            height: 50px;
+            border-radius: 30px;
+            background-color: rgba( 0 ,0, 0,0.5);
+            box-shadow: inset -3px -3px rgba( 0 ,0, 0,0.5);
+            color: white;
+            font-size: 1rem;
+
+        }
+        #button:hover{
+            cursor: pointer;
+            background-color: rgba(255,255,255,0.5);
+            color: rgb(215, 159, 17);
+        }
+
+    </style>
+</head>
+<body>
+    <div class="ex">
+        <button id="button" onclick="precedent()">Precedent</button>
+        <img id="image1" src="image1.jpg" alt="image1">
+        <button id="button" onclick="suivant()">Suivant</button>
+    </div>
+    <script>
+        let images = ["image1.jpg", "image2.jpg", "image3.jpg"];
+        let index = 0;
+        function suivant() {
+            index++;
+            if (index >= images.length) {
+                index = 0;
+            }
+            document.getElementById("image1").src = images[index];
+        }
+
+        function precedent() {
+            index--;
+            if (index < 0) {
+                index = images.length - 1;
+            }
+            document.getElementById("image1").src = images[index];
+        }
+    </script>
+</body>
+</html>

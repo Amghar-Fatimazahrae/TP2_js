@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Responsive Page avec JavaScript</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        #container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .box {
+            background-color: #2f8edc;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border-radius: 5px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Responsive Page avec JavaScript</h2>
+
+    <div id="container">
+        <div class="box">Boîte 1</div>
+        <div class="box">Boîte 2</div>
+        <div class="box">Boîte 3</div>
+        <div class="box">Boîte 4</div>
+    </div>
+
+    <script>
+        function resizeLayout() {
+            let boxes = document.querySelectorAll(".box");
+            let width = window.innerWidth;
+
+            if (width < 600) {
+                boxes.forEach(box => {
+                    box.style.width = "48%";
+                });
+            } else {
+                boxes.forEach(box => {
+                    box.style.width = "100%";
+                });
+            }
+        }
+        resizeLayout();
+        window.addEventListener("resize", resizeLayout);
+    </script>
+
+</body>
+</html>

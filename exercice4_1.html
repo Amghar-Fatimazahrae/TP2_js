@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            font-family: Arial;
+            margin: 40px;
+        }
+
+        input {
+            padding: 5px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 5px 10px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        #resultat {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="champ1">
+        <input type="number" id="nombre_1" placeholder="nombre 1"><br/>
+        <input type="number" id="nombre_2" placeholder="nombre 2">
+        <p  id="resultat"> Resultat est : </p>
+    </div>
+    <div class="buttons">
+        <button type="button" onclick="calculer('+')"> + </button>
+        <button type="button" onclick="calculer('-')">-</button>
+        <button type="button" onclick="calculer('*')">*</button>
+        <button type="button" onclick="calculer('/')">/</button>
+    </div>
+    <script>
+        function calculer(op){
+            let a = parseFloat(document.getElementById('nombre_1').value);
+            let b = parseFloat(document.getElementById('nombre_2').value);
+            let resultat;
+            if(isNaN(a) || isNaN(b)){
+                document.getElementById('resultat').textContent = "entrer les deux nombres ";
+                return
+            }
+            switch(op){
+                case '+' : resultat = a + b; break;
+                case '-' : resultat = a - b ;break;
+                case '*' : resultat = a * b ;break;
+                case '/' : 
+                    if(b == 0){
+                        document.getElementById('resultat').textContent =" Erreur de la division" ;
+                        return
+                    }
+                    resultat = a / b ;break;       
+            }
+            document.getElementById('resultat').textContent = "Resultat est : " + resultat ;
+    }
+    </script>
+</body>
+
+</html>

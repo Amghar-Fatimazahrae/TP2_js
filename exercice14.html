@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Drag and Drop</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+
+        .container {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+        }
+
+        .box {
+            width: 200px;
+            min-height: 200px;
+            border: 2px dashed #333;
+            padding: 10px;
+        }
+
+        .item {
+            background-color: #3498db;
+            color: white;
+            padding: 10px;
+            margin: 5px;
+            cursor: grab;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Drag and Drop avec JavaScript</h2>
+
+    <div class="container">
+        <div class="box" id="box1" ondrop="drop(event)" ondragover="allowDrop(event)">
+            <p>Zone 1</p>
+            <div class="item" draggable="true" ondragstart="drag(event)" id="item1">Élément 1</div>
+            <div class="item" draggable="true" ondragstart="drag(event)" id="item2">Élément 2</div>
+        </div>
+
+        <div class="box" id="box2" ondrop="drop(event)" ondragover="allowDrop(event)">
+            <p>Zone 2</p>
+        </div>
+    </div>
+
+    <script>
+        function allowDrop(event) {
+            event.preventDefault();
+        }
+
+        function drag(event) {
+            event.dataTransfer.setData("text", event.target.id);
+        }
+
+        function drop(event) {
+            event.preventDefault();
+            let data = event.dataTransfer.getData("text");
+            event.target.appendChild(document.getElementById(data));
+        }
+    </script>
+
+</body>
+</html>

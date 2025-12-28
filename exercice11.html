@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Filtrage de produits</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        input {
+            padding: 8px;
+            width: 250px;
+            margin-bottom: 10px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            padding: 6px;
+            border-bottom: 1px solid #ccc;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h2>Liste des produits</h2>
+
+    <input type="text" id="search" placeholder="Rechercher un produit...">
+
+    <ul id="productList">
+        <li>Ordinateur Portable</li>
+        <li>Smartphone</li>
+        <li>Casque Audio</li>
+        <li>Écran LED</li>
+        <li>Clavier Mecanique</li>
+        <li>Souris sans fil</li>
+    </ul>
+
+    <script>
+        let search = document.getElementById("search");
+        let products = document.querySelectorAll("#productList li");
+
+        search.addEventListener("keyup", function () {
+            let value = search.value.toLowerCase();
+
+            products.forEach(function (item) {
+                if (item.textContent.toLowerCase().includes(value)) {
+                    item.style.display = "block";
+                } else {
+                    item.style.display = "none";
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>
